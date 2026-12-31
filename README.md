@@ -10,6 +10,6 @@
 
 ## 使用方式 / Usage
 
-详细的安装、命令、数据兼容性与 API 说明面向 agent，见 [AGENTS.md](AGENTS.md)。
+详细的安装、命令、数据兼容性与 API 说明面向 agent，见 [AGENT_GUIDE.md](AGENT_GUIDE.md)。
 
-See [AGENTS.md](AGENTS.md) for full usage details (maintenance notes written for agents).
+See [AGENT_GUIDE.md](AGENT_GUIDE.md) for full usage details (maintenance notes written for agents).
