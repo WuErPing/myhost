@@ -4,6 +4,49 @@ Replace SwitchHosts with a memory-efficient Rust application.
 
 用 Rust 管理 SwitchHosts 方案。既可以执行一次命令后退出，也可以启动本机 HTTP 服务，用浏览器切换、编辑和预览。网页已编入二进制文件，不需要 Node.js、Electron 或外部静态资源。
 
+## 架构
+
+```mermaid
+flowchart TD
+    subgraph entry[入口层]
+        CLI[CLI 子命令<br/>main.rs]
+        UI[内置网页 UI<br/>web/]
+    end
+
+    subgraph server_layer[服务层 · 仅 serve]
+        SRV[HTTP 服务 127.0.0.1<br/>server.rs · 令牌鉴权]
+        MEM[memory.rs · RSS 上报]
+        MACOS[macos.rs · 提权弹窗]
+    end
+
+    APP[业务层 · app.rs<br/>Action / preview / refresh]
+
+    subgraph data[数据层]
+        STORE[(store.rs<br/>v4 / v5 Store)]
+        MODEL[model.rs<br/>Node 树 · 开关传播]
+    end
+
+    subgraph persist[持久层]
+        HOSTS[hosts.rs<br/>渲染 · append/overwrite · 去重]
+        FILES[files.rs<br/>锁 · 原子写入 · 快照]
+        CONF[(~/.SwitchHosts 配置)]
+        SYS[(目标 hosts 文件)]
+    end
+
+    CLI --> APP
+    UI --> SRV --> APP
+    MEM -.-> SRV
+    MACOS -.-> SRV
+    APP --> STORE
+    STORE --> MODEL
+    APP --> HOSTS
+    HOSTS --> FILES
+    FILES --> CONF
+    FILES --> SYS
+```
+
+所有写路径共用同一条链：选择方案 → 聚合内容 → 渲染 hosts → 锁内校验后原子写入，并在改写前保存快照用于 `restore`。
+
 ## 在 macOS 上使用
 
 需要 Rust 1.89 或以上。先执行只读检查。
