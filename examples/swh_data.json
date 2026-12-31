@@ -1,0 +1,31 @@
+{
+  "version": [4, 2, 0, 6105],
+  "data": {
+    "dict": {},
+    "set": {},
+    "list": {
+      "tree": [
+        {"id": "dev", "title": "本地开发", "on": true},
+        {"id": "test", "title": "集成测试", "type": "local", "on": false},
+        {"id": "services", "title": "内部服务", "type": "folder", "folder_mode": 1, "on": false, "children": [
+          {"id": "api", "title": "接口联调", "type": "local", "on": true},
+          {"id": "staging", "title": "预发布", "type": "local", "on": false}
+        ]},
+        {"id": "bundle", "title": "完整开发环境", "type": "group", "include": ["dev", "api"], "on": false}
+      ],
+      "trashcan": []
+    },
+    "collection": {
+      "hosts": {
+        "meta": {"index": 4},
+        "index_keys": [],
+        "data": [
+          {"_id": "1", "id": "dev", "content": "# 本地开发环境\n127.0.0.1    app.example.test\n127.0.0.1    admin.example.test\n\n# 静态资源\n127.0.0.1    assets.example.test\n::1          ipv6.example.test"},
+          {"_id": "2", "id": "test", "content": "192.0.2.11   app.example.test"},
+          {"_id": "3", "id": "api", "content": "127.0.0.1    api.example.test"},
+          {"_id": "4", "id": "staging", "content": "192.0.2.20   api.example.test"}
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>myhost · Hosts 管理</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor"/>
+        <path d="M8 12h20M8 24h20" fill="none" stroke="#bceee1" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="14" cy="12" r="4.5" fill="white"/><circle cx="23" cy="24" r="4.5" fill="white"/></svg>
+      myhost
+    </div>
+    <div class="destination"><code id="path"></code><span id="mode"></span></div>
+    <div class="tools">
+      <button id="export" title="导出方案备份" data-icon="export">导出</button>
+      <button id="preview" data-icon="eye">预览</button>
+      <button id="apply" class="primary" data-icon="check">应用到 hosts</button>
+    </div>
+  </header>
+  <main>
+    <aside>
+      <div class="heading"><h2>我的方案</h2><button id="add" class="icon" title="新建方案" aria-label="新建方案" data-icon="plus"></button></div>
+      <label class="search" data-icon="search"><input id="search" type="search" placeholder="搜索方案" aria-label="搜索方案"></label>
+      <nav aria-label="方案列表" id="list"></nav>
+      <footer><span id="count"></span><button id="reload" class="icon" title="从磁盘重新加载" aria-label="重新加载" data-icon="reload"></button></footer>
+    </aside>
+    <section>
+      <div class="bar">
+        <div class="info"><div class="title"><h1 id="title">选择方案</h1><button class="icon" id="rename" data-icon="edit" aria-label="重命名" title="重命名"></button></div><span id="meta"></span></div>
+        <button id="find" class="icon" title="查找和替换" aria-label="查找和替换" data-icon="search"></button>
+        <button id="remove" class="icon" title="移至回收站" aria-label="移至回收站" data-icon="trash"></button>
+        <button id="refresh" data-icon="reload" hidden>刷新</button>
+        <button id="save" class="primary" data-icon="save" disabled>保存</button>
+      </div>
+      <div id="findBar" hidden>
+        <input id="term" type="search" placeholder="查找文本" aria-label="查找文本">
+        <button id="next">下一个</button>
+        <input id="replacement" placeholder="替换为" aria-label="替换为">
+        <button id="replace">全部替换</button>
+        <button id="closeFind" class="icon" aria-label="关闭查找">✕</button>
+      </div>
+      <div class="editor">
+        <pre id="numbers" aria-hidden="true"></pre>
+        <div class="code">
+          <pre id="highlight" aria-hidden="true"></pre>
+          <textarea id="editor" aria-label="Hosts 内容" readonly wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+        </div>
+      </div>
+      <footer>
+        <span id="status" role="status">加载中…</span>
+        <span id="lines"></span>
+        <span id="shortcut">⌘ / Ctrl + S 保存</span>
+        <span id="memory" title="myhost 服务进程的常驻内存（RSS）">服务内存 <strong id="rss">—</strong></span>
+      </footer>
+    </section>
+  </main>
+  <dialog id="dialog">
+    <form id="create">
+      <h2>新建方案</h2>
+      <label>名称<input id="newtitle" required maxlength="120" placeholder="例如 开发环境" autofocus></label>
+      <label>类型<select id="kind"><option value="local">本地方案</option><option value="remote">远程订阅</option><option value="folder">文件夹</option><option value="group">组合</option></select></label>
+      <label id="parentBox">所在文件夹<select id="parent"></select></label>
+      <label id="urlBox" hidden>订阅地址<input type="url" id="url" placeholder="https://example.org/hosts"></label>
+      <label id="intervalBox" hidden>刷新间隔（秒，0 为手动）<input id="interval" type="number" value="0" min="0"></label>
+      <fieldset id="members" hidden><legend>组合成员</legend></fieldset>
+      <div class="tools"><button type="button" id="cancel">取消</button><button class="primary">创建</button></div>
+    </form>
+  </dialog>
+  <div id="notice" role="alert" hidden></div>
+</body>
+</html>
